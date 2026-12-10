@@ -339,10 +339,10 @@ function fresh(fn) { // avoid repeating the same question back-to-back
 
 function qCount() {
   const kind = pick(['egg', 'orange', 'apple']), n = rnd(2, 10);
-  const h = kind === 'egg' ? 112 : 104, gx = 168;
+  const h = kind === 'egg' ? 132 : 122, gx = 190;
   // wide wooden tray: every item stands fully visible on the flat floor (nothing hidden -> easy counting)
   let tray = '', fy1 = 205, fy2 = 290;
-  if (IMG.tray) { const w = 1180, th = w / IMG.tray.ar, y0 = 405 - th; tray = `<image href="${IMG.tray.src}" x="${760 - w / 2}" y="${y0}" width="${w}" height="${th}"/>`; fy1 = y0 + th * 0.42; fy2 = y0 + th * 0.72; }
+  if (IMG.tray) { const w = 1220, th = w / IMG.tray.ar, y0 = 408 - th; tray = `<image href="${IMG.tray.src}" x="${760 - w / 2}" y="${y0}" width="${w}" height="${th}"/>`; fy1 = y0 + th * 0.40; fy2 = y0 + th * 0.74; }
   const back = Math.min(n, 5), front = n - back; let items = '';
   // fill the back row first, front row in front of it (drawn after = on top)
   const put = (x, fy, d) => `<g class="it" style="animation-delay:${d}ms"><ellipse cx="${x}" cy="${fy + 4}" rx="${h * .36}" ry="${h * .08}" fill="#6b3a10" opacity=".28"/>${item(kind, x, fy - h / 2 + 8, h)}</g>`;
@@ -555,8 +555,8 @@ document.querySelectorAll('[data-item]').forEach(e => e.innerHTML = mini(e.datas
 document.querySelectorAll('[data-shape]').forEach(e => { const s = +e.dataset.size; e.innerHTML = svgWrap(shapeSVG(e.dataset.shape, e.dataset.shape === 'square' ? '#3d8bfd' : '#8b5cf6', 100, 100, .9), '0 0 200 200').replace('<svg', `<svg width="${s}" height="${s}"`); });
 document.querySelectorAll('[data-buddy]').forEach(e => e.innerHTML = buddySVG(e.dataset.buddy));
 const ICON = {
-  count: (() => { const B = basketParts(130, 8, 230); return svgWrap(B.back + item('egg', 88, B.inside - 16, 56) + item('egg', 130, B.inside - 20, 56) + item('egg', 172, B.inside - 16, 56) + B.front, '0 0 260 230'); })(),
-  add: svgWrap(item('apple', 55, 115, 100) + `<g transform="translate(130 115)"><circle r="34" fill="#fff"/><path d="M-17 0H17M0 -17V17" stroke="#1fa35b" stroke-width="10" stroke-linecap="round"/></g>` + item('apple', 205, 115, 100), '0 0 260 230'),
+  count: svgWrap(`<image href="${IMG.tray ? IMG.tray.src : ''}" x="5" y="${230 - 250 / (IMG.tray ? IMG.tray.ar : 3)}" width="250" height="${250 / (IMG.tray ? IMG.tray.ar : 3)}"/>` + item('egg', 70, 168, 70) + item('egg', 130, 168, 70) + item('egg', 190, 168, 70), '0 0 260 230'),
+  add: svgWrap(item('apple', 48, 118, 84) + `<g transform="translate(130 118)"><circle r="20" fill="#fff"/><path d="M-10 0H10M0 -10V10" stroke="#1fa35b" stroke-width="6" stroke-linecap="round"/></g>` + item('apple', 212, 118, 84), '0 0 260 230'),
   sub: svgWrap(tree(130, 220, 70) + item('apple', 100, 70, 40) + item('apple', 150, 90, 40) + item('apple', 215, 205, 44), '0 0 260 230'),
   shapes: svgWrap(shapeSVG('triangle', '#ffc93c', 80, 80, .6) + shapeSVG('square', '#ff6fae', 185, 90, .55) + shapeSVG('oval', '#5fd38d', 130, 175, .6), '0 0 260 230'),
 };
